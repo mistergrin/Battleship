@@ -1,0 +1,38 @@
+@startuml
+hide empty members
+hide circle
+skinparam shadowing false
+
+class Game
+class Player
+class Board
+class Ship
+class Cell <<struct>>
+class FleetPlacement
+class ComputerAI
+class ConsoleUI
+
+Game "1" *-- "2" Player : player and computer
+Game *-- FleetPlacement : sets up fleets
+Game *-- ComputerAI : asks for a target
+Game *-- ConsoleUI : reads input and shows results
+
+Player "1" *-- "1" Board : owns
+Board "1" *-- "100" Cell : stores
+Board "1" *-- "0..*" Ship : tracks damage to
+Cell --> "0..1" Ship : identifies by shipIndex
+
+FleetPlacement ..> Board : places ships
+FleetPlacement ..> ConsoleUI : requests placement input
+ComputerAI ..> Board : selects an unshot cell
+ConsoleUI ..> Board : reads cells for display
+enum ShipType
+enum Direction
+enum ShotResult
+class Coordinate <<struct>>
+
+Ship ..> ShipType : derives length from
+Board ..> Direction : uses for placement
+Board ..> ShotResult : returns after a shot
+ComputerAI ..> Coordinate : returns chosen target
+@enduml
