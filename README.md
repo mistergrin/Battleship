@@ -1,6 +1,6 @@
 # Battleship
 
-By Ivan Hryshyn.
+By Mister_Grin.
 
 Battleship is a turn-based terminal game written in C++20. You play against the computer on two 10 × 10 boards. You can see your own fleet, but each cell on the enemy board stays hidden until you fire at it. The first player to sink the opposing fleet wins.
 
@@ -125,8 +125,3 @@ All 27 cases passed when compiled with g++ in C++20 mode, with 74 assertions in 
 | Passing the turn both ways | The player and the computer each miss at `J10` on their opponent’s board. | The player takes the third shot. |
 | One available target | Only `C7` remains untried on the board. | `ComputerAI::chooseShot` selects `C7`. |
 | End of input | Close standard input while the game is waiting for a coordinate. | The program prints `Error: Input closed` and exits with code 1. |
-
-## Credits
-
-- The Catch2 authors developed Catch2 3.4.0, which the project uses for automated testing.
-- OpenAI’s ChatGPT assisted with console interface changes, test design and preparation, the class diagram, and documentation.
